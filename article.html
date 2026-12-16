@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KD054RHKQ8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KD054RHKQ8');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>記事 | FFXI Bismarck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        .article-container { 
+            margin-top: 120px; 
+            margin-bottom: 100px; 
+            max-width: 1550px; 
+            margin-left: auto; 
+            margin-right: auto;
+            padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .article-header-nav { width: 100%; max-width: 1100px; margin-bottom: 2rem; text-align: left; }
+        .article-layout { display: flex; gap: 3rem; align-items: flex-start; justify-content: center; width: 100%; }
+        .article-main { flex: 0 1 1100px; min-width: 0; width: 100%; }
+        .article-card { padding: 3rem; }
+        .toc-sidebar { width: 280px; position: sticky; top: 120px; background: var(--glass-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.5rem; display: none; }
+        @media (min-width: 1024px) { .toc-sidebar { display: block; } }
+        .toc-sidebar h4 { color: var(--accent-color); margin-bottom: 1rem; font-family: 'Noto Sans JP', sans-serif; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 { font-family: 'Zen Maru Gothic', sans-serif; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; }
+        .toc-sidebar ul { list-style: none; padding-left: 0; }
+        .toc-sidebar li { margin-bottom: 0.8rem; }
+        .toc-sidebar a { color: var(--text-light); text-decoration: none; font-size: 0.95rem; transition: color 0.3s; }
+        .toc-sidebar a:hover { color: var(--primary-color); }
+        .footer-top-link { 
+            position: fixed; bottom: 30px; right: 30px; color: var(--accent-color); text-decoration: none; 
+            font-size: 0.95rem; font-weight: bold; transition: all 0.3s ease; display: flex; align-items: center; 
+            gap: 0.5rem; background: rgba(13, 71, 161, 0.6); backdrop-filter: blur(10px); padding: 0.8rem 1.4rem; 
+            border-radius: 30px; border: 1px solid var(--glass-border); z-index: 10000; opacity: 0; visibility: hidden;
+            transform: translateY(20px);
+        }
+        .footer-top-link.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-btn { display: inline-block; color: var(--text-light); text-decoration: none; font-weight: bold; background: rgba(255, 255, 255, 0.1); padding: 0.8rem 1.5rem; border-radius: 30px; transition: all 0.3s ease; position: relative; z-index: 10; }
+        .back-btn:hover { background: var(--primary-color); transform: translateX(-5px); }
+        .markdown-body { color: var(--text-light); line-height: 1.8; padding: 1rem; font-family: 'Noto Sans JP', sans-serif; }
+        .markdown-body h1 { color: var(--accent-color); font-size: 2.2rem; margin-bottom: 2rem; border-bottom: 2px solid var(--accent-color); }
+        .markdown-body h2 { color: white; font-size: 1.6rem; margin-top: 2.5rem; border-left: 5px solid var(--primary-color); padding-left: 1rem; }
+        .markdown-body h3 { color: var(--accent-color); font-size: 1.35rem; margin-top: 2.2rem; border-left: 4px solid var(--accent-color); padding-left: 0.8rem; text-shadow: 0 0 8px rgba(255, 215, 0, 0.2); }
+        .markdown-body h4 { color: white; font-size: 1.1rem; margin-top: 1.8rem; margin-bottom: 0.8rem; font-family: 'Zen Maru Gothic', sans-serif; text-shadow: 0 0 5px rgba(255,255,255,0.1); }
+        .markdown-body p, .markdown-body li { font-size: 1.1rem; margin-bottom: 1rem; }
+        .markdown-body a { color: #a8e063; text-decoration: none; border-bottom: 1px dashed #a8e063; font-weight: 700; }
+        .auto-link { color: #a8e063; font-weight: 700; text-decoration: none; border-bottom: 1px dashed #a8e063; }
+        .highlight-bracket { color: #ffb700; font-weight: bold; text-shadow: 0 0 8px rgba(255, 183, 0, 0.2); }
+        .markdown-body code {
+            font-family: 'Noto Sans JP', 'Consolas', monospace;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffb700;
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+            font-size: 0.95em;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-weight: 500;
+        }
+        /* コメント欄のプレミアムスタイル */
+        .comments-section { width: 100%; text-align: left; }
+        .comment-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .comment-card:hover {
+            border-color: rgba(255, 215, 0, 0.3);
+            transform: translateY(-2px);
+        }
+        .comment-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.4rem;
+        }
+        .comment-author { color: var(--accent-color); font-weight: bold; }
+        .comment-date { font-family: monospace; opacity: 0.7; }
+        .comment-body { font-size: 0.95rem; line-height: 1.6; white-space: pre-wrap; word-break: break-all; }
+        #comment-submit-btn:hover { background: #00bcd4; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div id="particle-canvas-container"></div>
+    <header class="glass-header">
+        <div class="logo"><a href="index.html" style="color: inherit; text-decoration: none;">FFXI Bismarck</a></div>
+    </header>
+
+    <main class="article-container">
+        <div class="article-header-nav">
+            <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> トップページへ戻る</a>
+        </div>
+        
+        <div class="article-layout">
+            <article class="article-main">
+                <div class="glass-card article-card">
+                    <div id="markdown-content" class="markdown-body">
+                        <div style="text-align: center; padding: 3rem 0;"><i class="fa-solid fa-spinner fa-spin fa-3x" style="color: var(--accent-color);"></i><p>記事を読み込み中...</p></div>
+                    </div>
+                    
+                    <!-- コメントセクション -->
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 3rem 0;">
+                    <div id="comments-section" class="comments-section">
+                        <h3 style="font-family: 'Zen Maru Gothic', sans-serif; color: var(--accent-color); margin-bottom: 1.5rem;"><i class="fa-solid fa-comments"></i> ご意見ご要望があったらコメントください！</h3>
+                        
+                        <!-- コメント表示エリア -->
+                        <div id="comments-list" class="comments-list" style="margin-bottom: 2rem;">
+                            <p style="opacity: 0.6; font-size: 0.95rem;">コメントを読み込み中...</p>
+                        </div>
+                        
+                        <!-- コメント投稿フォーム -->
+                        <form id="comment-form" style="display: flex; flex-direction: column; gap: 1rem; max-width: 600px; width: 100%;">
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <div style="display: flex; flex-direction: column; gap: 0.5rem; flex: 1; min-width: 200px;">
+                                    <label for="comment-nickname" style="font-size: 0.9rem; font-weight: bold; opacity: 0.8;">ニックネーム</label>
+                                    <input type="text" id="comment-nickname" maxlength="30" placeholder="名無しの旅人" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 6px; padding: 0.6rem; color: white; font-family: inherit;">
+                                </div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <label for="comment-content" style="font-size: 0.9rem; font-weight: bold; opacity: 0.8;">コメント内容 (最大500文字)</label>
+                                <textarea id="comment-content" required maxlength="500" placeholder="温かいコメントをお待ちしております" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 6px; padding: 0.8rem; color: white; font-family: inherit; min-height: 100px; resize: vertical;"></textarea>
+                            </div>
+                            <button type="submit" id="comment-submit-btn" style="align-self: flex-start; background: var(--primary-color); border: 1px solid var(--glass-border); color: white; padding: 0.7rem 2rem; border-radius: 30px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fa-solid fa-paper-plane"></i> コメントを送信
+                            </button>
+                            <p id="comment-message" style="font-size: 0.9rem; display: none;"></p>
+                        </form>
+                    </div>
+                </div>
+            </article>
+
+            <aside class="toc-sidebar" id="toc-sidebar">
+                <h4 style="margin-top:0;"><i class="fa-solid fa-list"></i> 目次</h4>
+                <ul id="toc-list"></ul>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="glass-footer">
+        <div class="container" style="text-align: center;">
+            <p>&copy; 2026 Tarutaru Fan Site. Not affiliated with SQUARE ENIX.</p>
+        </div>
+    </footer>
+
+    <a href="#" id="fixed-back-to-top" class="footer-top-link"><i class="fa-solid fa-chevron-up"></i> ページの一番上へ</a>
+
+    <!-- Supabase CDN の読み込み -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module">
+        import { linkMap, keywordsJa, normalizeEquipmentName } from './画像素材/js/link_map.js';
+        import { SUPABASE_URL, SUPABASE_ANON_KEY } from './画像素材/js/supabase_config.js';
+        const GAS_API_URL = "https://script.google.com/macros/s/AKfycbzVIwoOsi-U6Iw5A_KHoWhyRIVHfbO6C_UDzPXWhGHrNIeiVUSsn5md2I18iDPCe5U8qA/exec";
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const file = urlParams.get('file');
+        const contentDiv = document.getElementById('markdown-content');
+
+        // 全キーワードを長さ順にソートし、一括検索用の正規表現を作成（高速化）
+        const sortedKeys = Object.keys(linkMap).sort((a, b) => b.length - a.length);
+        const escapedKeys = sortedKeys.map(k => k.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'));
+        const autoLinkRegex = new RegExp(`(${escapedKeys.join('|')})`, 'g');
+
+        const isValidArticlePath = (p) => {
+            if (!p || typeof p !== 'string') return false;
+            const normalized = p.replace(/\\/g, '/').trim();
+            if (normalized.includes('..') || /^https?:\/\//i.test(normalized) || normalized.startsWith('//') || normalized.startsWith('/')) {
+                return false;
+            }
+            return /^(\.\/)?記事\/[a-zA-Z0-9_\-\/]+\.md$/.test(normalized);
+        };
+
+        const sanitizeHtml = (html) => {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            doc.querySelectorAll('script, iframe, object, embed, form').forEach(el => el.remove());
+            doc.querySelectorAll('*').forEach(el => {
+                for (const attr of Array.from(el.attributes)) {
+                    const name = attr.name.toLowerCase();
+                    const val = attr.value.trim().toLowerCase();
+                    if (name.startsWith('on') || ((name === 'href' || name === 'src') && val.startsWith('javascript:'))) {
+                        el.removeAttribute(attr.name);
+                    }
+                }
+            });
+            return doc.body.innerHTML;
+        };
+
+        if (file && isValidArticlePath(file)) {
+            fetch(file + '?t=' + new Date().getTime())
+                .then(r => r.ok ? r.text() : Promise.reject('File not found'))
+                .then(text => {
+                    // 先にMarkdownをパースすることで**太字**を確定させ、生の**マークの露出を防ぎます！
+                    let parsedHtml = marked.parse(text);
+                    if (typeof parsedHtml === 'string') {
+                        // マークダウン内の画像相対パス「../画像素材/」を、HTML読み込み時の「画像素材/」に自動置換して画像切れを防止
+                        parsedHtml = parsedHtml.replace(/\.\.\/画像素材\//g, '画像素材/');
+                    }
+                    // HTMLタグを破壊しないように配慮しながら「」『』のイエローゴールド強調置換を実行
+                    const processedText = (typeof parsedHtml === 'string') ? parsedHtml.replace(/([「『])([^」』\n<>]+)([」』])/g, '<span class="highlight-bracket">$1$2$3</span>') : parsedHtml;
+                    contentDiv.innerHTML = sanitizeHtml(processedText);
+
+                    // 記事のタイトル（最初の h1）をブラウザタイトルに動的設定
+                    const firstH1 = contentDiv.querySelector('h1');
+                    if (firstH1) {
+                        document.title = firstH1.textContent + ' | FFXI Bismarck';
+                    }
+
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = contentDiv.innerHTML;
+                    
+                    // リスト(li)内の装備名リンク化処理
+                    tempDiv.querySelectorAll('li').forEach(li => {
+                        const txt = li.textContent.trim();
+                        const colonIdx = txt.search(/[:：]/);
+                        if (colonIdx !== -1 && keywordsJa.some(k => txt.startsWith(k))) {
+                            const prefix = txt.substring(0, colonIdx + 1) + ' ';
+                            const restHtml = li.innerHTML.substring(li.innerHTML.search(/[:：]/) + 1).trim();
+                            const items = restHtml.split(/\s+(?:or|または)\s+/).map(itemHtml => {
+                                // すでにリンクが含まれている場合は、二重リンクを避けるためにラップしない
+                                if (itemHtml.includes('<a ')) {
+                                    return itemHtml.replace(/(<\/a>)\s*([（(][^）)]+[）)])/g, '$1<span style="color:#a8e063;font-weight:700;">$2</span>');
+                                }
+
+                                let baseName = itemHtml.replace(/<[^>]+>/g, '').replace(/[「」『』]/g, '').trim();
+                                const searchName = baseName.split(/[（(＜<＋+]/)[0].trim();
+                                
+                                if (!searchName || /^[＋+or\d\sランクRankＡ-ＺA-Z]+$/.test(searchName) || searchName.includes('好きな武器') || searchName.includes('好きな装備') || searchName.includes('その他の')) {
+                                    if (/^[＋+or\d\sＡ-ＺA-Z]+$/.test(itemHtml) || itemHtml.includes('好きな') || itemHtml.includes('その他の')) {
+                                        return `<span style="color:#a8e063;font-weight:700;">${itemHtml}</span>`;
+                                    }
+                                    return itemHtml;
+                                }
+
+                                const normalizedName = normalizeEquipmentName(searchName, false);
+                                const url = linkMap[normalizedName];
+                                if (url) {
+                                    return `<a href="${url}" target="_blank" class="auto-link">${itemHtml}</a>`;
+                                } else {
+                                    if (/^[＋+or\d\sＡ-ＺA-Z]+$/.test(itemHtml) || itemHtml.includes('好きな') || itemHtml.includes('その他の')) {
+                                        return `<span style="color:#a8e063;font-weight:700;">${itemHtml}</span>`;
+                                    }
+                                    return itemHtml;
+                                }
+                            });
+                            li.innerHTML = prefix + items.join(' or ');
+                        }
+                    });
+
+                    // テーブルセル(td)内の装備名リンク化処理
+                    tempDiv.querySelectorAll('td').forEach(td => {
+                        if (td.querySelector('a')) return;
+
+                        let baseHtml = td.innerHTML.trim();
+                        let baseName = td.textContent.trim();
+                        const searchName = baseName.split(/[（(＜<＋+]/)[0].trim();
+                        
+                        if (!searchName || /^[＋+or\d\sランクRankＡ-ＺA-Z]+$/.test(searchName) || searchName.includes('好きな武器') || searchName.includes('好きな装備') || searchName.includes('その他の')) {
+                            if (/^[＋+or\d\sＡ-ＺA-Z]+$/.test(baseHtml) || baseHtml.includes('好きな') || baseHtml.includes('その他の')) {
+                                td.innerHTML = `<span style="color:#a8e063;font-weight:700;">${baseHtml}</span>`;
+                            }
+                            return;
+                        }
+
+                        const normalizedName = normalizeEquipmentName(searchName, false);
+                        const url = linkMap[normalizedName];
+                        if (url) {
+                            td.innerHTML = `<a href="${url}" target="_blank" class="auto-link">${baseHtml}</a>`;
+                        } else {
+                            if (/^[＋+or\d\sＡ-ＺA-Z]+$/.test(baseHtml) || baseHtml.includes('好きな') || baseHtml.includes('その他の')) {
+                                td.innerHTML = `<span style="color:#a8e063;font-weight:700;">${baseHtml}</span>`;
+                            }
+                        }
+                    });
+
+                    // プレミアム拡張：通常の文章内のキーワードを用語辞典へ自動リンク化（正規表現による超高速置換）
+                    const autoLinkTextNodes = (node) => {
+                        if (node.nodeType === Node.TEXT_NODE) {
+                            const text = node.textContent;
+                            if (autoLinkRegex.test(text)) {
+                                autoLinkRegex.lastIndex = 0; // RegExpのインデックスをリセット
+                                const parent = node.parentNode;
+                                const tempSpan = document.createElement('span');
+                                tempSpan.innerHTML = text.replace(autoLinkRegex, (match) => {
+                                    const normalizedName = normalizeEquipmentName(match, false);
+                                    const url = linkMap[normalizedName];
+                                    if (url) {
+                                        return `<a href="${url}" target="_blank" class="auto-link">${match}</a>`;
+                                    }
+                                    return match;
+                                });
+                                
+                                // tempSpan の子ノードを元のテキストノードの場所に挿入
+                                while (tempSpan.firstChild) {
+                                    parent.insertBefore(tempSpan.firstChild, node);
+                                }
+                                parent.removeChild(node);
+                            }
+                        } else if (node.nodeType === Node.ELEMENT_NODE) {
+                            if (node.tagName !== 'A' && node.tagName !== 'PRE' && node.tagName !== 'CODE' && node.tagName !== 'SCRIPT' && node.tagName !== 'STYLE') {
+                                const children = Array.from(node.childNodes);
+                                children.forEach(child => autoLinkTextNodes(child));
+                            }
+                        }
+                    };
+                    autoLinkTextNodes(tempDiv);
+
+                    contentDiv.innerHTML = tempDiv.innerHTML;
+
+                    // リンクの挙動を調整（外部サイトは別タブ、サイト内は同タブ）
+                    contentDiv.querySelectorAll('a').forEach(a => {
+                        const isExternal = a.hostname && a.hostname !== window.location.hostname;
+                        if (isExternal || (a.href.startsWith('http') && !a.href.includes(window.location.hostname))) {
+                            a.setAttribute('target', '_blank');
+                            a.rel = 'noopener noreferrer';
+                        } else {
+                            a.setAttribute('target', '_self');
+                        }
+
+                        if (!a.classList.contains('auto-link')) {
+                            // Markdown由来のリンクにもスタイルを適用
+                            a.style.color = '#a8e063';
+                            a.style.fontWeight = '700';
+                            a.style.textDecoration = 'none';
+                            a.style.borderBottom = '1px dashed #a8e063';
+                        }
+                    });
+
+                    const tocList = document.getElementById('toc-list');
+                    contentDiv.querySelectorAll('h2, h3').forEach((h, i) => {
+                         h.id = 'h-' + i;
+                         const tli = document.createElement('li');
+                         tli.style.marginLeft = h.tagName === 'H3' ? '1rem' : '0';
+                         tli.innerHTML = `<a href="#${h.id}">${h.textContent}</a>`;
+                         tocList.appendChild(tli);
+                     });
+ 
+                     // ハッシュがある場合は、レンダリング後にその位置までスクロール
+                     if (window.location.hash) {
+                         setTimeout(() => {
+                             const id = window.location.hash.substring(1);
+                             const target = document.getElementById(id);
+                             if (target) {
+                                 target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                             }
+                         }, 100);
+                     }
+
+                 })
+                 .catch(e => contentDiv.innerHTML = `<h2>Error</h2><p>${e}</p>`);
+         }
+
+         const backToTopBtn = document.getElementById('fixed-back-to-top');
+         if (backToTopBtn) {
+             window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset || document.documentElement.scrollTop;
+                if (scrolled > 400) {
+                    backToTopBtn.classList.add('visible');
+                    backToTopBtn.style.opacity = '1';
+                    backToTopBtn.style.visibility = 'visible';
+                    backToTopBtn.style.transform = 'translateY(0)';
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                    backToTopBtn.style.opacity = '0';
+                    backToTopBtn.style.visibility = 'hidden';
+                    backToTopBtn.style.transform = 'translateY(20px)';
+                }
+            }, { passive: true });
+             backToTopBtn.addEventListener('click', (e) => {
+                 e.preventDefault();
+                 window.scrollTo({ top: 0, behavior: 'smooth' });
+             });
+         }
+
+         // === コメント機能のJavaScriptロジック ===
+         const supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+         const commentsList = document.getElementById('comments-list');
+         const commentForm = document.getElementById('comment-form');
+         const commentNickname = document.getElementById('comment-nickname');
+         const commentContent = document.getElementById('comment-content');
+         const commentMessage = document.getElementById('comment-message');
+         const commentSubmitBtn = document.getElementById('comment-submit-btn');
+
+         // お上品フィルター（送信前の簡易NGワードチェック）
+         function checkNsfwWords(text) {
+             const defaultNgWords = [
+                 'ちんちん', 'ちんこ', 'まんこ', 'おまんこ', 'うんこ', 'うんち', 
+                 'ぺにす', 'ペニス', 'ヴぁぎな', 'ヴァギナ', 'ばぎな', 'バギナ',
+                 'ちんぽ', 'チンポ', 'きんたま', '金玉', 'おめこ', 'おてぃんてぃん'
+             ];
+             for (let word of defaultNgWords) {
+                 if (text.includes(word)) {
+                     return true;
+                 }
+             }
+             return false;
+         }
+
+         // コメント一覧の読み込み
+         async function loadComments() {
+             if (!supabase || !file) {
+                 commentsList.innerHTML = '<p style="opacity: 0.6; font-size: 0.95rem;">データベースの接続が初期化されていません。</p>';
+                 return;
+             }
+
+             try {
+                 const { data, error } = await supabase
+                     .from('comments')
+                     .select('nickname, content, created_at')
+                     .eq('article_id', file)
+                     .eq('is_approved', true)
+                     .order('created_at', { ascending: true });
+
+                 if (error) throw error;
+
+                 if (!data || data.length === 0) {
+                     commentsList.innerHTML = '<p style="opacity: 0.6; font-size: 0.95rem;">最初のコメントを投稿してみましょう！</p>';
+                     return;
+                 }
+
+                 commentsList.innerHTML = data.map(comment => {
+                     const date = new Date(comment.created_at).toLocaleString('ja-JP', {
+                         year: 'numeric',
+                         month: '2-digit',
+                         day: '2-digit',
+                         hour: '2-digit',
+                         minute: '2-digit'
+                     });
+                     // XSS対策のサニタイズ
+                     const escapeHtml = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+                     const safeNickname = escapeHtml(comment.nickname);
+                     const safeContent = escapeHtml(comment.content);
+                     
+                     return `
+                         <div class="comment-card">
+                             <div class="comment-meta">
+                                 <span class="comment-author"><i class="fa-solid fa-user"></i> ${safeNickname}</span>
+                                 <div style="display: flex; align-items: center; gap: 0.8rem;">
+                                     <span class="comment-date">${date}</span>
+                                     <button class="reply-btn" data-nickname="${safeNickname}" style="background: none; border: none; color: var(--accent-color); cursor: pointer; font-size: 0.8rem; padding: 0; display: flex; align-items: center; gap: 0.2rem; opacity: 0.7; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">
+                                         <i class="fa-solid fa-reply"></i> 返信
+                                     </button>
+                                 </div>
+                             </div>
+                             <div class="comment-body">${safeContent}</div>
+                         </div>
+                     `;
+                 }).join('');
+             } catch (err) {
+                 console.error('Error loading comments:', err);
+                 commentsList.innerHTML = '<p style="color: #ff6b6b; font-size: 0.95rem;">コメントの読み込みに失敗しました。</p>';
+             }
+         }
+
+         // コメント投稿処理
+         if (commentForm) {
+             commentForm.addEventListener('submit', async (e) => {
+                 e.preventDefault();
+
+                 if (!supabase || !file) {
+                     showMessage('データベースの接続エラーが発生しました。', 'red');
+                     return;
+                 }
+
+                 const nickname = commentNickname.value.trim() || '名無しの旅人';
+                 const content = commentContent.value.trim();
+
+                 if (!content) return;
+
+                 // 簡易お上品フィルターチェック
+                 if (checkNsfwWords(nickname) || checkNsfwWords(content)) {
+                     showMessage('お上品な言葉づかいで投稿をお願いいたします', 'red');
+                     return;
+                 }
+
+                 // 同一端末からの連投ガード（60秒制限）
+                 const lastPostTime = localStorage.getItem('last_comment_time_' + file);
+                 if (lastPostTime && (Date.now() - parseInt(lastPostTime)) < 60000) {
+                     const remain = Math.ceil((60000 - (Date.now() - parseInt(lastPostTime))) / 1000);
+                     showMessage(`連続投稿は制限されています。あと ${remain} 秒ほどお待ちください。`, 'red');
+                     return;
+                 }
+
+                 // 送信ボタンの無効化（ローディング）
+                 commentSubmitBtn.disabled = true;
+                 const origBtnHtml = commentSubmitBtn.innerHTML;
+                 commentSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 送信中...';
+
+                 try {
+                     const { error } = await supabase
+                         .from('comments')
+                         .insert([
+                             {
+                                 article_id: file,
+                                 nickname: nickname,
+                                 content: content
+                             }
+                         ]);
+
+                     if (error) throw error;
+
+                     // Gmail通知用のGASリクエスト送信（バックグラウンドで実行し、描画を妨げない）
+                     try {
+                         const gasParams = new URLSearchParams({
+                             action: 'comment_notification',
+                             pageTitle: document.title,
+                             pageUrl: window.location.href,
+                             nickname: nickname,
+                             content: content
+                         });
+                         fetch(`${GAS_API_URL}?${gasParams.toString()}`, {
+                             method: 'GET',
+                             mode: 'cors'
+                         }).catch(e => console.warn('Notification send skipped:', e));
+                     } catch (err) {
+                         console.warn('Gmail notification failed:', err);
+                     }
+
+                     // 投稿成功処理
+                     commentContent.value = '';
+                     localStorage.setItem('last_comment_time_' + file, Date.now().toString());
+                     showMessage('コメントを投稿しました！', 'green');
+                     
+                     // コメント一覧を再ロード
+                     await loadComments();
+                 } catch (err) {
+                     console.error('Error posting comment:', err);
+                     showMessage('コメントの送信に失敗しました。', 'red');
+                 } finally {
+                     commentSubmitBtn.disabled = false;
+                     commentSubmitBtn.innerHTML = origBtnHtml;
+                 }
+             });
+         }
+
+         function showMessage(text, color) {
+             commentMessage.textContent = text;
+             commentMessage.style.color = color === 'green' ? '#a8e063' : '#ff6b6b';
+             commentMessage.style.display = 'block';
+             setTimeout(() => {
+                 commentMessage.style.display = 'none';
+             }, 5000);
+         }
+
+         // 返信の準備とスクロール処理
+         function prepareReply(nickname) {
+             if (commentContent) {
+                 const mention = `@${nickname} さん\n`;
+                 if (!commentContent.value.startsWith(`@${nickname} さん`)) {
+                     commentContent.value = mention + commentContent.value;
+                 }
+                 commentContent.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                 commentContent.focus();
+             }
+         }
+
+         // イベント委譲による返信ボタンクリックの検知
+         if (commentsList) {
+             commentsList.addEventListener('click', (e) => {
+                 const replyBtn = e.target.closest('.reply-btn');
+                 if (replyBtn) {
+                     const nickname = replyBtn.getAttribute('data-nickname');
+                     if (nickname) {
+                         prepareReply(nickname);
+                     }
+                 }
+             });
+         }
+
+         // 初期ロード実行
+         setTimeout(loadComments, 500);
+     </script>
+
+</body>
+</html>
